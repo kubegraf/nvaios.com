@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0a0b0f;
+  --color-bg-2: #0d0f15;
+  --color-bg-3: #11141d;
+  --color-bg-4: #161a25;
+
+  --color-rule: rgba(255, 255, 255, 0.06);
+  --color-rule-strong: rgba(255, 255, 255, 0.10);
+  --color-rule-stronger: rgba(255, 255, 255, 0.14);
+
+  --color-ink: #f4f5f8;
+  --color-ink-muted: #a8aab2;
+  --color-ink-dim: #6e7180;
+  --color-ink-faint: #44464f;
+
+  --color-indigo: #6366f1;
+  --color-indigo-2: #a5b4fc;
+  --color-violet: #a78bfa;
+  --color-aqua: #5eead4;
+  --color-coral: #f87171;
+
+  --font-sans: "Inter", "Söhne", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html { background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+body { margin: 0; }
+
+::selection { background: var(--color-indigo); color: var(--color-ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+/* graph node pulse */
+@keyframes node-pulse { 0%, 100% { transform: scale(1); opacity: 0.95; } 50% { transform: scale(1.04); opacity: 1; } }
+.node-pulse { animation: node-pulse 2.4s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+
+/* edge dash flow */
+@keyframes flow-dash { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -32; } }
+.flow-dash { animation: flow-dash 1.6s linear infinite; }
+
+/* aurora drift */
+@keyframes aurora-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.55; }
+  33% { transform: translate(40px, -20px) scale(1.06); opacity: 0.75; }
+  66% { transform: translate(-30px, 30px) scale(0.95); opacity: 0.6; }
+}
+.aurora { animation: aurora-drift 18s ease-in-out infinite; }
+
+/* fade up */
+@keyframes fu { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.fu { animation: fu 700ms ease-out both; }
+
+/* subtle border glow */
+.glow-border {
+  position: relative;
+}
+.glow-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(99,102,241,0.6), transparent 50%, rgba(167,139,250,0.4));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Stripe-y background grid */
+.fine-grid {
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: -1px -1px;
+}
+
+/* node label fade */
+@keyframes label-flicker { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+.label-flicker { animation: label-flicker 4s ease-in-out infinite; }
+
+/* code line type-on */
+@keyframes type-line { 0% { width: 0; } 100% { width: 100%; } }
+.type-line {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  animation: type-line 2.4s steps(40) both;
+}
